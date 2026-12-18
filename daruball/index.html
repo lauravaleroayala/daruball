@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#0b0b0b">
+    <title>DaruBall</title>
+    <meta name="claude:search" content="DaruBall es un juego arcade de un solo toque: una bola roja avanza por una línea de producción industrial y hay que saltar cajas, huecos y piezas colgantes. En cada estación aparece un reto de programación PLC tipo test. Estética minimalista en negro, blanco y rojo, al estilo de un runner retro.">
+
+    <!-- PWA: permite instalar el juego en el móvil -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <!-- Mismas tipografías que la web de DaRuVal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- El juego se dibuja aquí -->
+    <canvas id="juego"></canvas>
+
+    <!-- ===== PANTALLA DE INICIO ===== -->
+    <section id="pantalla-inicio" class="pantalla visible">
+        <div class="contenido">
+            <p class="etiqueta"><span class="rojo">DRV</span> / Arcade 01</p>
+            <h1>Daru<span class="rojo">Ball</span></h1>
+            <p class="subtitulo">Salta los obstáculos de la línea. <em>Resuelve el reto de cada estación.</em></p>
+            <div class="acciones">
+                <button class="boton boton-principal" id="boton-jugar">Jugar ↗</button>
+                <button class="boton" id="boton-sonido">Sonido: on</button>
+            </div>
+            <p class="ayuda">Toca para saltar · Mantén pulsado para saltar más alto · Espacio en ordenador</p>
+            <p class="record" id="record-inicio"></p>
+        </div>
+    </section>
+
+    <!-- ===== PANTALLA DE PREGUNTA (en cada estación) ===== -->
+    <section id="pantalla-pregunta" class="pantalla">
+        <div class="contenido">
+            <p class="etiqueta" id="pregunta-etiqueta">ST010 / Reto</p>
+            <h2 id="pregunta-texto"></h2>
+            <div class="opciones" id="opciones"></div>
+            <div class="feedback" id="feedback" hidden>
+                <div>
+                    <p class="feedback-titulo" id="feedback-titulo"></p>
+                    <p class="feedback-texto" id="feedback-texto"></p>
+                </div>
+                <button class="boton boton-principal" id="boton-continuar">Continuar →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PANTALLA FINAL ===== -->
+    <section id="pantalla-fin" class="pantalla">
+        <div class="contenido">
+            <p class="etiqueta"><span class="rojo">■</span> Fin de turno</p>
+            <h1>Línea <span class="gris">parada.</span></h1>
+            <div class="estadisticas">
+                <div><small>Score</small><strong id="fin-puntos">0</strong></div>
+                <div><small>Metros</small><strong id="fin-metros">0</strong></div>
+                <div><small>Estaciones</small><strong id="fin-estaciones">0</strong></div>
+                <div><small>Retos</small><strong id="fin-retos">0/0</strong></div>
+            </div>
+            <p class="record" id="record-fin"></p>
+            <div class="acciones">
+                <button class="boton boton-principal" id="boton-reintentar">Otra vez ↗</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aviso para móvil en vertical -->
+    <div class="girar">
+        <p class="etiqueta">DaruBall</p>
+        <p>Gira el móvil para jugar.</p>
+    </div>
+
+    <!-- Primero las preguntas, luego el juego (el juego las usa) -->
+    <script src="preguntas.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
